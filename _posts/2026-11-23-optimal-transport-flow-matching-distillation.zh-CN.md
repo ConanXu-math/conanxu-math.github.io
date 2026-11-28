@@ -1507,3 +1507,16 @@ $$
 9. **Wenliang & Kanagawa (2021)**. [Blindness of Score-Based Methods to Isolated Components and Mixing Proportions](https://arxiv.org/abs/2008.10087).
 10. **FWCD**. [Flow-Guided Wasserstein Compensation Distillation — OpenReview](https://openreview.net/forum?id=hzIbgmkiLd).
 11. **已有笔记入口**. [学海无涯 · 笔记](https://conanxu-math.github.io/no-end-for-learning/note.html).
+
+## 引用本文
+
+{% raw %}
+```bibtex
+@online{xu2026flowmatchingdistillation,
+  author = {Xu, Conan},
+  title  = {{Flow Matching} 与分布蒸馏},
+  date   = {2026-11-23},
+  url    = {https://conanxu-math.github.io/blog/optimal-transport-flow-matching-distillation/}
+}
+```
+{% endraw %}
