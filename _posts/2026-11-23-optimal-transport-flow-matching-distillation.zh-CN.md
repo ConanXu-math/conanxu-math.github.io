@@ -1510,6 +1510,11 @@ $$
 
 ## 引用本文
 
+<div class="citation-copy" data-copied="已复制" data-failed="复制失败，请手动复制下方条目。" hidden>
+  <button type="button" aria-controls="biblatex-entry">复制引用</button>
+  <span role="status"></span>
+</div>
+
 {% raw %}
 ```bibtex
 @online{xu2026flowmatchingdistillation,
@@ -1519,4 +1524,5 @@ $$
   url    = {https://conanxu-math.github.io/blog/optimal-transport-flow-matching-distillation/}
 }
 ```
+{: #biblatex-entry}
 {% endraw %}

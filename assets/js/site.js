@@ -6,6 +6,24 @@
     menuButton.setAttribute('aria-expanded', String(open));
   });
 
+  const citationCopy = document.querySelector('.citation-copy');
+  if (citationCopy && navigator.clipboard?.writeText) {
+    const button = citationCopy.querySelector('button');
+    const entry = document.getElementById(button.getAttribute('aria-controls')).querySelector('code');
+    const status = citationCopy.querySelector('[role="status"]');
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(entry.textContent);
+      } catch (error) {
+        status.textContent = citationCopy.dataset.failed;
+        throw error;
+      }
+      status.textContent = citationCopy.dataset.copied;
+    });
+    citationCopy.hidden = false;
+  }
+
   const toc = document.getElementById('article-toc');
   const headings = Array.from(document.querySelectorAll('#article-content h2, #article-content h3'));
   let tocChildren;

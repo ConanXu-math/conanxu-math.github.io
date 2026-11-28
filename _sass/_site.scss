@@ -103,6 +103,24 @@ p { margin: 0 0 1rem; }
 .content pre { padding: 18px; background: var(--global-code-bg-color); overflow: auto; border-radius: 3px; line-height: 1.6; }
 .content code { font-size: .86em; overflow-wrap: anywhere; }
 .content pre code { overflow-wrap: normal; }
+.citation-copy:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .4rem;
+  color: var(--global-text-color-light);
+  font-size: .875rem;
+}
+.citation-copy button {
+  min-height: 2rem;
+  padding: .2rem .65rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 4px;
+  background: var(--global-bg-color);
+  color: var(--global-theme-color);
+}
+.citation-copy button:hover { border-color: currentColor; }
 .content table { display: block; max-width: 100%; overflow-x: auto; }
 .content blockquote { font-size: 1rem; font-style: normal; padding: .2rem 1rem; border-left-width: 2px; }
 .blog-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: .85rem; padding-bottom: 16px; border-bottom: 1px solid var(--global-divider-color); }
