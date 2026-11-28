@@ -2,11 +2,15 @@
 layout: default
 ---
 {% assign ui = site.data.ui[site.active_lang] %}
-<article class="post article-page{% if page.toc %} article-with-toc{% endif %}">
+<article class="post article-page{% if page.toc %} article-with-toc{% endif %}{% if page.subtitle %} article-with-subtitle{% endif %}">
   <header class="post-header">
     <p class="breadcrumb"><a href="{{ '/blog/' | relative_url }}">{{ ui.blog }}</a> <span aria-hidden="true">/</span> {{ page.categories | first }}</p>
     <h1 class="post-title">{{ page.title }}</h1>
-    <p class="article-description">{{ page.description }}</p>
+    {% if page.subtitle %}
+      <p class="article-subtitle">{{ page.subtitle | escape }}</p>
+    {% else %}
+      <p class="article-description">{{ page.description }}</p>
+    {% endif %}
     <p class="post-meta">{{ ui.posted }} <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time> · Conan Xu</p>
   </header>
   {% if page.toc %}<details class="article-toc"><summary>{{ ui.contents }}</summary><nav id="article-toc" aria-label="{{ ui.contents }}"></nav></details>{% endif %}
