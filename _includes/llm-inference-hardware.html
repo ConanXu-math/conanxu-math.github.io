@@ -1,0 +1,156 @@
+<div id="hardware-flow" class="inference-flow inference-flow--hardware" data-inference-hardware role="region" aria-label="硬件内部数据流">
+  <div class="inference-flow__toolbar" data-inference-controls hidden>
+    <div class="inference-flow__request">
+      <span>硬件内部数据流</span>
+      <strong>解释梯度下降算法</strong>
+    </div>
+    <div class="inference-flow__controls">
+      <button class="inference-flow__play" type="button" data-inference-play>播放</button>
+      <button type="button" data-inference-next>下一步</button>
+    </div>
+    <div class="inference-flow__timeline">
+      <progress data-inference-meter aria-label="硬件数据流播放进度"></progress>
+      <span data-inference-progress aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="inference-flow__diagram inference-token-route" data-inference-diagram="tokenRoute" role="group" aria-label="Token 104136 的硬件路径">
+    <p class="inference-token-route__guide">
+      <span>虚线表示取指、地址和提交命令</span>
+      <span data-token-scroll-hint hidden>左右滚动查看整条硬件通路</span>
+      <button class="inference-token-route__zoom" type="button" data-token-zoom hidden>放大查看</button>
+    </p>
+    <div class="inference-token-route__viewport" data-token-viewport role="region" tabindex="0" aria-label="横向硬件通路">
+      <div class="inference-token-route__board" data-token-board>
+        <div class="inference-token-route__rail" data-token-rail aria-hidden="true">
+          <span class="inference-token-route__marker" data-token-marker hidden>104136</span>
+        </div>
+<pre><code class="language-mermaid">---
+config:
+  htmlLabels: false
+  flowchart:
+    curve: linear
+    diagramPadding: 10
+    nodeSpacing: 18
+    rankSpacing: 18
+    padding: 4
+    subGraphTitleMargin:
+      top: 0
+      bottom: 30
+---
+flowchart LR
+    Ssd["SSD"]
+    Input["请求 JSON"]
+    Bus["PCIe · DMA"]
+
+    subgraph RAM["主存"]
+      Pages["页缓存"]
+      Request["请求数组"]
+      Batch["批次缓冲"]
+      PositionBuffer["位置缓冲"]
+      OutputBuffer["输出缓冲"]
+    end
+
+    subgraph CPU["CPU"]
+      Tokenizer["Tokenizer"]
+      CpuL2["L2"]
+      L1D["L1D"]
+      Register["w8"]
+      Store["存储缓冲"]
+      Link["x30"]
+      Pc["PC"]
+      L1I["L1I"]
+      Decoder["译码"]
+      Address["地址生成"]
+      Tlb["D-TLB"]
+      Position["x5"]
+      Stream["CUDA 提交"]
+    end
+
+    subgraph GPU["GPU"]
+      Device["GPU 显存"]
+      GpuL2["L2"]
+      Kv["KV Cache · 显存"]
+      subgraph SM["SM"]
+        direction TB
+        Shared["共享内存"] smRegisters@--> GpuRegister["寄存器"]
+        GpuRegister smCompute@&lt;--> Compute["计算单元"]
+      end
+    end
+
+    Ssd weightRead@--> Pages
+    Pages weightTransfer@--> Bus
+    Input jsonTokenizer@--> Tokenizer
+    Tokenizer tokenizerWrite@--> Request
+    Request hostRead@--> CpuL2
+    CpuL2 cpuFill@--> L1D
+    L1D tokenLoad@--> Register
+    Register registerStore@--> Store
+    Store tokenStore@--> Batch
+    Batch tokenTransfer@--> Bus
+    Bus tokenArrival@&lt;--> Device
+    Link returnAddress@-.-> Pc
+    Pc pcFetch@-.-> L1I
+    L1I instructionDecode@-.-> Decoder
+    Decoder addressGenerate@-.-> Address
+    Address addressTranslate@-.-> Tlb
+    Tlb translatedLoad@-.-> L1D
+    Position positionRegisterStore@--> Store
+    Store positionStore@--> PositionBuffer
+    PositionBuffer positionTransfer@--> Bus
+    Stream copyCommand@-.-> Bus
+    Bus outputCopy@--> OutputBuffer
+    Device gpuFetch@--> GpuL2
+    GpuL2 l2Sm@&lt;--> SM
+    GpuL2 kvAccess@&lt;--> Kv
+
+    class Input requestJson
+    class Tokenizer requestTokenizer
+    class Request tokenRam
+    class CpuL2 cpuL2
+    class L1D cpuL1d
+    class Register tokenRegister
+    class Store cpuStoreBuffer
+    class Batch tokenBatch
+    class Bus tokenBus
+    class Device tokenDevice
+    class GpuL2 gpuL2
+    class SM gpuSm
+    class Shared gpuShared
+    class GpuRegister gpuRegister
+    class Compute gpuCompute
+    class Kv gpuKv
+    class Link instructionLink
+    class Pc instructionPc
+    class L1I instructionCache
+    class Decoder instructionDecoder
+    class Address instructionAddress
+    class Tlb instructionTlb
+    class Position positionRegister
+    class PositionBuffer positionBuffer
+    class Ssd weightSsd
+    class Pages weightPages
+    class Stream cudaStream
+    class OutputBuffer hostOutput
+    class Request,Register,Batch,Bus,Device tokenStop
+</code></pre>
+        <span class="inference-token-route__region-title" data-hardware-region-title="RAM" aria-hidden="true" hidden>主存</span>
+        <span class="inference-token-route__region-title" data-hardware-region-title="CPU" aria-hidden="true" hidden>CPU</span>
+        <span class="inference-token-route__region-title" data-hardware-region-title="GPU" aria-hidden="true" hidden>GPU</span>
+      </div>
+    </div>
+    <div class="inference-flow__readout" data-inference-readout hidden>
+      <div class="inference-token-route__position">
+        <strong data-token-location role="status">等待分词</strong>
+        <code data-token-address></code>
+      </div>
+      <dl class="inference-flow__values inference-hardware__values" data-hardware-values></dl>
+      <div class="inference-hardware__step-detail">
+        <div aria-live="polite" aria-atomic="true">
+          <p class="inference-flow__title" data-inference-title></p>
+          <p class="inference-flow__detail" data-inference-detail></p>
+        </div>
+        <p class="inference-hardware__path"><span>硬件通路</span> <code data-hardware-path></code></p>
+      </div>
+    </div>
+  </div>
+</div>
